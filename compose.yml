@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1.0
+    container_name: keycloak_20250808
+    command: start-dev
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+      - KC_HTTP_ENABLED=true
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./custom:/opt/keycloak/themes/custom
+    network_mode: 'host'
+  mailpit:
+    restart: always
+    image: docker.io/axllent/mailpit:latest
+    container_name: mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+volumes:
+  keycloak_data:
